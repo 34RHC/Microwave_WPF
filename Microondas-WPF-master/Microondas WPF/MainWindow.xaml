@@ -1,0 +1,58 @@
+﻿<Window x:Class="MicrowaveApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Microondas_WPF.MVVM"
+        Title="Microwave" Height="350" Width="500">
+    <Window.DataContext>
+        <local:MicrowaveViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Reloj de tiempo de cocinado -->
+        <TextBlock x:Name="txtTime" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24"/>
+
+        <!-- Control de puerta -->
+        <TextBlock x:Name="txtDoorStatus" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
+
+        <!-- Animación de cocción -->
+        <Image x:Name="imgCooking" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Height="100">
+            <Image.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard RepeatBehavior="Forever">
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1.0" To="0.0" Duration="0:0:1"/>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0.0" To="1.0" Duration="0:0:1" BeginTime="0:0:1"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Image.Triggers>
+            <Image.Source>
+                <BitmapImage UriSource="/cooking_icon.png"/>
+            </Image.Source>
+        </Image>
+
+        <!-- LED de estado -->
+        <Ellipse x:Name="ellipseStatus" Grid.Row="3" Width="50" Height="50" Stroke="Black" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Fill>
+                <SolidColorBrush Color="Gray"/>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Control de potencia -->
+        <Slider x:Name="sliderPower" Grid.Row="4" Width="200" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" HorizontalAlignment="Center"/>
+        <!-- Botones para simular acciones del microondas -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
+            <Button Content="Abrir Puerta" Command="{Binding OpenDoorCommand}"/>
+            <Button Content="Cerrar Puerta" Command="{Binding CloseDoorCommand}"/>
+            <Button Content="Start" Command="{Binding StartCookingCommand}"/>
+            <Button Content="Stop" Command="{Binding StopCookingCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
